@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Soundpod &mdash; simulador</title>
+<style>
+  :root {
+    --fondo: #0b0d12;
+    --panel: #151923;
+    --borde: #262c3a;
+    --texto: #c9d1e0;
+    --tenue: #6b7689;
+    --acento: #6ee7ff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: radial-gradient(1200px 700px at 50% -10%, #182033 0%, var(--fondo) 60%);
+    color: var(--texto);
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  .envoltorio {
+    max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px;
+    display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 28px;
+  }
+  @media (max-width: 900px) { .envoltorio { grid-template-columns: 1fr; } }
+
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 2px; letter-spacing: .2px; }
+  .sub { color: var(--tenue); font-size: 13px; margin: 0 0 22px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px;
+       color: var(--tenue); margin: 0 0 10px; font-weight: 600; }
+
+  /* ---- el aparatito ---- */
+  .aparato {
+    width: 460px; max-width: 100%; margin: 0 auto;
+    background: linear-gradient(170deg, #2b3242, #1a1f2b 55%, #141822);
+    border: 1px solid #39415480; border-radius: 26px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 30px 70px -20px #000a, inset 0 1px 0 #ffffff14;
+  }
+  .marco {
+    background: #05070b; border-radius: 10px; padding: 10px;
+    box-shadow: inset 0 0 0 1px #ffffff10, inset 0 6px 20px #000;
+  }
+  canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 3px; }
+
+  .botones { display: flex; justify-content: center; gap: 26px; margin-top: 20px; }
+  .btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(180deg, #333c50, #202634);
+    border: 1px solid #434c61; color: var(--texto);
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    display: grid; place-items: center; user-select: none;
+    box-shadow: 0 4px 0 #11151d, 0 8px 14px #0008;
+    transition: transform .04s, box-shadow .04s;
+  }
+  .btn:active, .btn.presionado {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #11151d, 0 2px 6px #0008;
+    background: linear-gradient(180deg, #3d4659, #2a3242);
+  }
+  .btn small { display: block; font-size: 9px; color: var(--tenue); font-weight: 400; }
+
+  .pie { text-align: center; color: var(--tenue); font-size: 12px; margin-top: 14px; }
+  kbd {
+    background: #222836; border: 1px solid #3a4356; border-bottom-width: 2px;
+    border-radius: 4px; padding: 1px 6px; font: 11px/1.6 ui-monospace, monospace;
+    color: var(--texto);
+  }
+
+  /* ---- panel lateral ---- */
+  .tarjeta {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .fila { display: flex; align-items: center; justify-content: space-between;
+          gap: 10px; padding: 5px 0; }
+  .fila label { color: var(--tenue); font-size: 13px; }
+  select, input[type=range] { accent-color: var(--acento); }
+  select {
+    background: #0f131b; color: var(--texto); border: 1px solid var(--borde);
+    border-radius: 6px; padding: 4px 8px; font-size: 13px;
+  }
+  button.accion {
+    width: 100%; background: #1d2432; color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 8px;
+    padding: 9px; font-size: 13px; cursor: pointer; margin-top: 8px;
+  }
+  button.accion:hover { border-color: var(--acento); color: var(--acento); }
+
+  #registro {
+    font: 11px/1.7 ui-monospace, "Cascadia Code", monospace;
+    color: #9fb0c9; max-height: 230px; overflow-y: auto;
+    background: #0e1119; border: 1px solid var(--borde);
+    border-radius: 8px; padding: 10px; white-space: pre-wrap;
+  }
+  #registro .t { color: #4d5a73; }
+  .pista { color: var(--tenue); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+  <div>
+    <h1>Soundpod &mdash; simulador de la pantalla</h1>
+    <p class="sub">Lo que ves es exactamente lo que dibujara el OLED de 128&times;64:
+       mismo buffer, misma fuente, mismos pixeles que el firmware.</p>
+
+    <div class="aparato">
+      <div class="marco"><canvas id="pantalla" width="640" height="320"></canvas></div>
+      <div class="botones">
+        <div class="btn" data-boton="izq">&#9664;<small>ANTERIOR</small></div>
+        <div class="btn" data-boton="ok">OK<small>PLAY / ATRAS</small></div>
+        <div class="btn" data-boton="der">&#9654;<small>SIGUIENTE</small></div>
+      </div>
+      <div class="pie">
+        <kbd>&larr;</kbd> <kbd>&rarr;</kbd> mover &nbsp;&middot;&nbsp;
+        <kbd>Enter</kbd> aceptar &nbsp;&middot;&nbsp;
+        <kbd>Enter</kbd> sostenido = atras
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="tarjeta">
+      <h2>Pantalla</h2>
+      <div class="fila">
+        <label for="color">Color del OLED</label>
+        <select id="color">
+          <option value="azul">Azul hielo</option>
+          <option value="blanco">Blanco</option>
+          <option value="ambar">Ambar</option>
+          <option value="verde">Verde</option>
+        </select>
+      </div>
+      <div class="fila">
+        <label for="fps">Cuadros por segundo</label>
+        <select id="fps">
+          <option value="30" selected>30 (como el real)</option>
+          <option value="20">20</option>
+          <option value="60">60 (suave)</option>
+        </select>
+      </div>
+      <div class="fila">
+        <label for="brillo">Brillo</label>
+        <input id="brillo" type="range" min="40" max="100" value="92" style="width:120px">
+      </div>
+      <button class="accion" id="reiniciar">Volver a ver el encendido</button>
+      <button class="accion" id="fuente">Ver la tabla de caracteres</button>
+    </div>
+
+    <div class="tarjeta">
+      <h2>microSD</h2>
+      <div class="fila">
+        <label for="ncanciones">Canciones en la tarjeta</label>
+        <input id="ncanciones" type="number" min="1" max="99"
+               style="width:62px;background:#0f131b;color:var(--texto);
+                      border:1px solid var(--borde);border-radius:6px;padding:4px 6px">
+      </div>
+      <p class="pista">Sube el numero para ver que pasa cuando Camila copia
+         canciones nuevas a la microSD. Las que no estan en el JSON salen
+         como &laquo;Cancion 09&raquo; y sin duracion conocida.</p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que recibe el DFPlayer</h2>
+      <div id="registro"></div>
+      <p class="pista">Estos son los comandos que el Arduino le mandaria al
+         modulo de audio por el puerto serie.</p>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="js/sim.js"></script>
+</body>
+</html>

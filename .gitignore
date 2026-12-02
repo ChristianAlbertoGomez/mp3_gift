@@ -1,0 +1,17 @@
+# Resultados de compilar
+build/
+*.hex
+*.elf
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+
+# Configuracion local del editor
+.claude/
+
+# Basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
