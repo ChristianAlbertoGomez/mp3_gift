@@ -331,6 +331,25 @@ static const uint8_t N_ESTRELLAS  = 20;
 
 static const int8_t ONDA[8] PROGMEM = { 0, 1, 1, 1, 0, -1, -1, -1 };
 
+static const uint8_t N_FONDO = 14;   // estrellitas quietas que titilan
+
+/**
+ * Una estrellita: un punto con brazos. Sin los brazos se ve como una
+ * basurita en la pantalla; con ellos se lee como estrella.
+ *   tam 0 = un punto
+ *   tam 1 = cruz de 3x3
+ *   tam 2 = cruz de 5x5, para el destello de llegada
+ */
+static void destello(int x, int y, uint8_t tam) {
+  punto(x, y);
+  if (tam == 0) return;
+  punto(x - 1, y); punto(x + 1, y);
+  punto(x, y - 1); punto(x, y + 1);
+  if (tam == 1) return;
+  punto(x - 2, y); punto(x + 2, y);
+  punto(x, y - 2); punto(x, y + 2);
+}
+
 static void dibujarArranque(uint32_t t) {
   limpiar();
 
@@ -373,6 +392,23 @@ static void dibujarArranque(uint32_t t) {
 
   // --- las estrellas vuelan y arman el contorno ---
   if (t < A_ESTRELLAS) {
+    // Cielo de fondo: estrellitas quietas que titilan. Aparecen de a poco
+    // al principio y se apagan cuando las otras ya van llegando.
+    float entran = t01(t, A_TELE, A_TELE + 400);
+    float salen = 1.0f - t01(t, A_ESTRELLAS - 320, A_ESTRELLAS);
+    float vivas = entran < salen ? entran : salen;
+    sembrar(0x7C3F);
+    for (uint8_t i = 0; i < N_FONDO; i++) {
+      uint8_t bx = 3 + (aleatorio() % 122);
+      uint8_t by = 3 + (aleatorio() % 58);
+      uint16_t fase = aleatorio() % 1600;
+      if (i >= N_FONDO * vivas) continue;
+      uint16_t u = (uint16_t)((t + fase) % 1600);
+      if (u > 800) continue;                     // mitad del tiempo apagada
+      destello(bx, by, u < 160 ? 1 : 0);         // de vez en cuando brilla mas
+    }
+
+    // Las que vuelan a formar el corazon.
     sembrar(0x2545);
     for (uint8_t i = 0; i < N_ESTRELLAS; i++) {
       uint16_t r = aleatorio();
@@ -390,14 +426,17 @@ static void dibujarArranque(uint32_t t) {
       float p = suaveSalida(t01(t, A_TELE + i * 16, A_TELE + 760 + i * 16));
       int x = red(x0 + (dx - x0) * p);
       int y = red(y0 + (dy - y0) * p);
-      if (p > 0.02f && p < 0.98f) {
-        float pa = p - 0.06f;
-        if (pa < 0) pa = 0;
-        pa = suaveSalida(pa);
-        linea(red(x0 + (dx - x0) * pa), red(y0 + (dy - y0) * pa), x, y);
-      } else {
-        punto(x, y);
-      }
+
+      if (p <= 0.02f) continue;                  // todavia no sale del borde
+      if (p >= 1.0f) { destello(dx, dy, 0); continue; }
+
+      // estela corta hacia atras, para que se sienta el movimiento
+      float pa = p - 0.05f;
+      if (pa < 0) pa = 0;
+      pa = suaveSalida(pa);
+      linea(red(x0 + (dx - x0) * pa), red(y0 + (dy - y0) * pa), x, y);
+      // y la cabeza, que es lo que la hace parecer estrella y no rayita
+      destello(x, y, p > 0.88f ? 2 : 1);
     }
     return;
   }

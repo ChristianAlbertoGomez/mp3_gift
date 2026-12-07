@@ -243,6 +243,25 @@ const N_ESTRELLAS = 20;
 // tiene coma flotante y un seno le cuesta carisimo.
 const ONDA = [0, 1, 1, 1, 0, -1, -1, -1];
 
+const N_FONDO = 14;   // estrellitas quietas que titilan de fondo
+
+/**
+ * Una estrellita: un punto con brazos. Sin los brazos se ve como una
+ * basurita en la pantalla; con ellos se lee como estrella.
+ *   tam 0 = un punto
+ *   tam 1 = cruz de 3x3
+ *   tam 2 = cruz de 5x5, para el destello de llegada
+ */
+function destello(x, y, tam) {
+  g.punto(x, y);
+  if (tam <= 0) return;
+  g.punto(x - 1, y); g.punto(x + 1, y);
+  g.punto(x, y - 1); g.punto(x, y + 1);
+  if (tam <= 1) return;
+  g.punto(x - 2, y); g.punto(x + 2, y);
+  g.punto(x, y - 2); g.punto(x, y + 2);
+}
+
 function dibujarArranque(t) {
   g.limpiar();
 
@@ -286,6 +305,23 @@ function dibujarArranque(t) {
 
   // --- 2. las estrellas se juntan y forman el contorno ---
   if (t < A_ESTRELLAS) {
+    // Cielo de fondo: estrellitas quietas que titilan. Aparecen de a poco
+    // al principio y se apagan cuando las otras ya van llegando.
+    const entran = t01(t, A_TELE, A_TELE + 400);
+    const salen = 1 - t01(t, A_ESTRELLAS - 320, A_ESTRELLAS);
+    const vivas = Math.min(entran, salen);
+    sembrar(0x7C3F);
+    for (let i = 0; i < N_FONDO; i++) {
+      const bx = 3 + (aleatorio() % 122);
+      const by = 3 + (aleatorio() % 58);
+      const fase = aleatorio() % 1600;
+      if (i >= N_FONDO * vivas) continue;
+      const u = ((t + fase) % 1600) / 1600;
+      if (u > 0.5) continue;                 // mitad del tiempo apagada
+      destello(bx, by, u < 0.1 ? 1 : 0);     // de vez en cuando brilla mas
+    }
+
+    // Las que vuelan a formar el corazon.
     sembrar(0x2545);
     for (let i = 0; i < N_ESTRELLAS; i++) {
       // origen en el borde, siempre el mismo gracias a la semilla fija
@@ -303,16 +339,18 @@ function dibujarArranque(t) {
       const dy = cy + COR_CONTORNO[idx * 2 + 1];
 
       const p = suaveSalida(t01(t, A_TELE + i * 16, A_TELE + 760 + i * 16));
-      const x = x0 + (dx - x0) * p;
-      const y = y0 + (dy - y0) * p;
-      // una estelita corta para que se sienta el movimiento
-      if (p > 0.02 && p < 0.98) {
-        const pa = suaveSalida(Math.max(0, p - 0.06));
-        g.linea(Math.round(x0 + (dx - x0) * pa), Math.round(y0 + (dy - y0) * pa),
-                Math.round(x), Math.round(y));
-      } else {
-        g.punto(Math.round(x), Math.round(y));
-      }
+      const x = Math.round(x0 + (dx - x0) * p);
+      const y = Math.round(y0 + (dy - y0) * p);
+
+      if (p <= 0.02) continue;               // todavia no sale del borde
+      if (p >= 1) { destello(dx, dy, 0); continue; }
+
+      // estela corta hacia atras, para que se sienta el movimiento
+      const pa = suaveSalida(Math.max(0, p - 0.05));
+      g.linea(Math.round(x0 + (dx - x0) * pa), Math.round(y0 + (dy - y0) * pa),
+              x, y);
+      // y la cabeza, que es lo que la hace parecer estrella y no rayita
+      destello(x, y, p > 0.88 ? 2 : 1);
     }
     return;
   }

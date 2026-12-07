@@ -17,6 +17,66 @@ Si resulta ser la de 5 V y no quieres comprar el elevador, la otra salida es
 regrabarle el gestor de arranque como "Pro Mini 3.3 V 8 MHz". Funciona, pero
 hay que hacerlo con otro Arduino de programador.
 
+### Primero: ¿qué batería es?
+
+Antes de nada, hay que estar seguros de cuál batería es, porque hay una que
+**no sirve** para esto.
+
+| Lo que dice la batería | ¿Sirve? |
+|---|---|
+| **3.7 V**, tipo LiPo (la plana de bolsita) o 18650 | **Sí.** Es la de este proyecto. "3.7 V" es el voltaje nominal: en realidad va de 4.2 V llena a ~3.3 V vacía. |
+| **3 V**, una pila de botón tipo CR2032 | **No.** Aguanta unos pocos miliamperios y el módulo de audio pide picos de ~200 mA. Se le cae el voltaje y el aparato se reinicia solo. |
+| **3 V**, dos pilas AAA en serie | **A medias.** Arrancan, pero bajan de 3.2 V rápido y ahí el módulo de audio se apaga. Y no son recargables, así que se acaba el USB-C. |
+
+Si la que compró es de **3 V de botón o de pilas AAA**, hay que cambiarla
+por una LiPo de 3.7 V antes de seguir. No es por quisquillosos: con esas no
+va a funcionar bien, y el síntoma (que se reinicie al empezar una canción)
+es de los que vuelven loco a cualquiera.
+
+### Cómo se conecta el elevador
+
+Esto es solo si el Pro Mini es el de **5 V / 16 MHz**. El elevador va
+**después** del interruptor y **antes** de todo lo demás:
+
+```
+  batería 3.7 V
+       │
+       ├──► B+ / B-  del módulo de carga USB-C
+       │
+     OUT+ ──► interruptor ──► IN+ del elevador (MT3608)
+     OUT- ──────────────────► IN- del elevador
+                                   │
+                              OUT+ = 5 V ──┬──► VCC del Arduino
+                                           ├──► VCC del DFPlayer (pin 1)
+                                           └──► VCC de la OLED
+                              OUT- ────────┴──► GND de todo
+```
+
+Tres cosas importantes:
+
+1. **Ajusta el elevador ANTES de conectarle nada.** El MT3608 sale de
+   fábrica en cualquier voltaje, y puede sacar hasta 28 V. Conéctale la
+   batería, mide `OUT+` contra `OUT-` con un multímetro y gira el
+   tornillito hasta que marque **5.0 V**. Es un potenciómetro de muchas
+   vueltas: hay que darle bastante. Si le conectas el Arduino antes de
+   ajustarlo y está en 20 V, lo quemas.
+
+2. **Va a `VCC`, no a `RAW`.** `RAW` pasa por el regulador de la placa, que
+   necesita más voltaje del que le estás dando y te deja sin nada.
+
+3. **El GND es uno solo.** El negativo de la batería, el del elevador, el
+   del Arduino, el del DFPlayer, el de la pantalla y el del conector de
+   audífonos van todos al mismo punto.
+
+> Lo bueno de pasar por el elevador: el DFPlayer a 5 V suena bastante más
+> fuerte que a 3.7 V, y la pantalla también se ve mejor.
+
+**Lo que no hay que hacer:** conectar la batería de 3.7 V directo a un Pro
+Mini de 16 MHz. A veces prende y parece que funciona, pero el chip está
+fuera de lo que el fabricante garantiza (a 3.7 V el máximo son unos
+12 MHz), y falla de formas raras: se congela, se reinicia, escribe mal la
+memoria. Para un regalo no vale la pena.
+
 ## Tabla de pines
 
 | Pro Mini | Va a | Nota |

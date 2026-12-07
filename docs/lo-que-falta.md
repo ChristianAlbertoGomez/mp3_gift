@@ -30,16 +30,30 @@ módulo capta ruido y se oyen chasquidos entre canciones.
 
 ---
 
+## 4. Revisa la batería
+
+Tiene que ser de **3.7 V** (LiPo plana o 18650). Una pila de botón de 3 V
+no da los picos de corriente que pide el módulo de audio, y dos AAA en
+serie se quedan cortas en cuanto bajan de 3.2 V. Con esas, el aparato se
+reinicia solo cada vez que empieza una canción.
+
+Está explicado con más detalle en [conexiones.md](conexiones.md).
+
+---
+
 ## Depende de qué Pro Mini te haya tocado
 
 Si tu Pro Mini es la versión de **5 V / 16 MHz**, la batería de 3.7 V no le
 alcanza y hace falta además:
 
-- un **elevador a 5 V** (módulo MT3608, o un módulo de carga USB-C que ya
-  traiga salida de 5 V)
+- un **elevador a 5 V**: un módulo **MT3608** (cuesta poco), o un módulo de
+  carga USB-C que ya traiga salida de 5 V
 
-Revisa primero: viene impreso en el reverso de la placa. Está explicado en
-[conexiones.md](conexiones.md).
+Hay que ajustarlo a 5.0 V con un multímetro **antes** de conectarle el
+Arduino: sale de fábrica en cualquier voltaje y puede dar hasta 28 V. El
+cómo está en [conexiones.md](conexiones.md).
+
+Revisa primero qué placa es: viene impreso en el reverso.
 
 ---
 

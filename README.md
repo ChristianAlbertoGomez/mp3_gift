@@ -4,7 +4,7 @@ Un reproductor de MP3 hecho a mano, con pantalla OLED, menú propio, cartas
 que se leen en la pantalla y una animación de encendido con un corazón que
 se arma solo y late.
 
-<img src="docs/capturas/06-arranque-nombre.png" width="440" alt="Pantalla de encendido">
+<img src="docs/capturas/07-arranque-nombre.png" width="440" alt="Pantalla de encendido">
 
 Corre en un Arduino Pro Mini con un DFPlayer Mini y una pantalla de
 128×64 píxeles. Y **también corre en la computadora**: hay un simulador que
@@ -44,14 +44,20 @@ tarjeta" te deja simular que alguien copió canciones nuevas a la microSD.
 Unos cinco segundos de animación cada vez que se prende. Cualquier botón se
 la salta.
 
+<img src="docs/capturas/arranque.gif" width="440" alt="La animación de encendido completa">
+
+*Así se ve en movimiento, a los mismos 20 cuadros por segundo que da el
+aparato de verdad.* Cuadro por cuadro:
+
 | | |
 |---|---|
 | <img src="docs/capturas/01-arranque-encendido.png" width="330"> | **1. Prende como tele vieja.** Un punto crece hasta volverse una línea, la línea se abre hasta llenar la pantalla, y después la pantalla se abre al negro desde el centro. |
-| <img src="docs/capturas/02-arranque-estrellas.png" width="330"> | **2. Las chispas.** Veinte puntos entran volando desde los bordes, cada uno con su estela, y van frenando conforme se acercan a su lugar. |
-| <img src="docs/capturas/03-arranque-contorno.png" width="330"> | **3. Se cierra el corazón.** Los puntos eran el contorno: las líneas que faltaban se van trazando entre ellos hasta cerrar la figura. |
-| <img src="docs/capturas/04-arranque-llenado.png" width="330"> | **4. Se llena.** De abajo hacia arriba, como si le estuvieran echando agua. La superficie ondula mientras sube. |
-| <img src="docs/capturas/05-arranque-latido.png" width="330"> | **5. Late.** Dos latidos, cada uno soltando una onda que se expande y se va despintando. |
-| <img src="docs/capturas/06-arranque-nombre.png" width="330"> | **6. La dedicatoria.** El corazón sube y se achica mientras el nombre se escribe letra por letra, con cursor parpadeando. La frase de abajo aparece difuminándose. Después una cortina abre el menú. |
+| <img src="docs/capturas/02-arranque-estrellas.png" width="330"> | **2. Las estrellas.** Veinte estrellitas entran volando desde los bordes, cada una con su estela, y van frenando conforme se acercan a su lugar. Atrás, un cielo de estrellas quietas que titilan. |
+| <img src="docs/capturas/03-arranque-constelacion.png" width="330"> | **3. La constelación.** Cuando llegan todas, por un momento el corazón es nada más un montón de estrellitas colgadas en el aire. |
+| <img src="docs/capturas/04-arranque-contorno.png" width="330"> | **4. Se cierra el corazón.** Los puntos eran el contorno: las líneas que faltaban se van trazando entre ellos hasta cerrar la figura. |
+| <img src="docs/capturas/05-arranque-llenado.png" width="330"> | **5. Se llena.** De abajo hacia arriba, como si le estuvieran echando agua. La superficie ondula mientras sube. |
+| <img src="docs/capturas/06-arranque-latido.png" width="330"> | **6. Late.** Dos latidos, cada uno soltando una onda que se expande y se va despintando. |
+| <img src="docs/capturas/07-arranque-nombre.png" width="330"> | **7. La dedicatoria.** El corazón sube y se achica mientras el nombre se escribe letra por letra, con cursor parpadeando. La frase de abajo aparece difuminándose. Después una cortina abre el menú. |
 
 ### Menú principal
 
@@ -60,9 +66,9 @@ cuál vas.
 
 | | |
 |---|---|
-| <img src="docs/capturas/07-menu-canciones.png" width="330"> | **Canciones.** La música que trae la microSD. |
-| <img src="docs/capturas/08-menu-cartas.png" width="330"> | **Cartas.** Los mensajes escritos, para leer en la pantalla. |
-| <img src="docs/capturas/09-menu-ajustes.png" width="330"> | **Ajustes.** Volumen, sonido, pantalla y la pantalla de memoria. |
+| <img src="docs/capturas/08-menu-canciones.png" width="330"> | **Canciones.** La música que trae la microSD. |
+| <img src="docs/capturas/09-menu-cartas.png" width="330"> | **Cartas.** Los mensajes escritos, para leer en la pantalla. |
+| <img src="docs/capturas/10-menu-ajustes.png" width="330"> | **Ajustes.** Volumen, sonido, pantalla y la pantalla de memoria. |
 
 Arriba siempre está la barra de estado: un corazoncito que late despacio,
 el nombre de donde estás, el ícono de volumen y la pila.
@@ -71,10 +77,10 @@ el nombre de donde estás, el ícono de volumen y la pila.
 
 | | |
 |---|---|
-| <img src="docs/capturas/10-lista-canciones.png" width="330"> | **La lista.** Numeradas, con el recuadro de selección deslizándose suave de un renglón a otro. A la derecha hay una barrita que dice por dónde vas. El título seleccionado se desliza solo si no cabe (y se queda quieto un segundo antes, para que se alcance a leer). |
-| <img src="docs/capturas/11-lista-canciones-abajo.png" width="330"> | **Desplazándose.** La lista se recorre sola para seguir a la selección. |
-| <img src="docs/capturas/12-reproductor.png" width="330"> | **El reproductor.** Título grande, subtítulo, barritas de espectro que se mueven mientras suena, barra de progreso y los tiempos. Arriba a la izquierda, en cuál vas de cuántas. `◀`/`▶` cambian de canción, `OK` pausa, `OK` sostenido regresa. |
-| <img src="docs/capturas/13-volumen.png" width="330"> | **Volumen.** Si dejas apretado `◀` o `▶` en el reproductor, aparece este globo con una barra de quince segmentos. Se va solo después de un segundo. |
+| <img src="docs/capturas/11-lista-canciones.png" width="330"> | **La lista.** Numeradas, con el recuadro de selección deslizándose suave de un renglón a otro. A la derecha hay una barrita que dice por dónde vas. El título seleccionado se desliza solo si no cabe (y se queda quieto un segundo antes, para que se alcance a leer). |
+| <img src="docs/capturas/12-lista-canciones-abajo.png" width="330"> | **Desplazándose.** La lista se recorre sola para seguir a la selección. |
+| <img src="docs/capturas/13-reproductor.png" width="330"> | **El reproductor.** Título grande, subtítulo, barritas de espectro que se mueven mientras suena, barra de progreso y los tiempos. Arriba a la izquierda, en cuál vas de cuántas. `◀`/`▶` cambian de canción, `OK` pausa, `OK` sostenido regresa. |
+| <img src="docs/capturas/14-volumen.png" width="330"> | **Volumen.** Si dejas apretado `◀` o `▶` en el reproductor, aparece este globo con una barra de quince segmentos. Se va solo después de un segundo. |
 
 ### Canciones que se agregaron después
 
@@ -84,25 +90,25 @@ reprogramar nada**.
 
 | | |
 |---|---|
-| <img src="docs/capturas/14-lista-con-nuevas.png" width="330"> | **En la lista.** Las que no están en el archivo de contenido salen como "Cancion 09". |
-| <img src="docs/capturas/15-reproductor-sin-nombre.png" width="330"> | **En el reproductor.** Como no se sabe cuánto duran, la barra de progreso se mueve de un lado a otro en vez de llenarse, y donde iría la duración dice `--:--`. La canción se escucha completa igual. |
+| <img src="docs/capturas/15-lista-con-nuevas.png" width="330"> | **En la lista.** Las que no están en el archivo de contenido salen como "Cancion 09". |
+| <img src="docs/capturas/16-reproductor-sin-nombre.png" width="330"> | **En el reproductor.** Como no se sabe cuánto duran, la barra de progreso se mueve de un lado a otro en vez de llenarse, y donde iría la duración dice `--:--`. La canción se escucha completa igual. |
 
 ### Cartas
 
 | | |
 |---|---|
-| <img src="docs/capturas/16-lista-cartas.png" width="330"> | **La lista de cartas.** Igual que la de canciones. |
-| <img src="docs/capturas/17-carta-escribiendose.png" width="330"> | **Se escribe sola.** La primera vez que abres una carta, el texto aparece como máquina de escribir. Un botón se lo salta. |
-| <img src="docs/capturas/18-carta-completa.png" width="330"> | **Completa.** El texto se parte solo en renglones. Con `◀` y `▶` se recorre, y la barrita de la derecha dice cuánto falta. |
+| <img src="docs/capturas/17-lista-cartas.png" width="330"> | **La lista de cartas.** Igual que la de canciones. |
+| <img src="docs/capturas/18-carta-escribiendose.png" width="330"> | **Se escribe sola.** La primera vez que abres una carta, el texto aparece como máquina de escribir. Un botón se lo salta. |
+| <img src="docs/capturas/19-carta-completa.png" width="330"> | **Completa.** El texto se parte solo en renglones. Con `◀` y `▶` se recorre, y la barrita de la derecha dice cuánto falta. |
 
 ### Ajustes
 
 | | |
 |---|---|
-| <img src="docs/capturas/19-ajustes.png" width="330"> | **La lista.** Volumen, ecualizador, repetición, brillo de la pantalla, memoria y "Acerca de". |
-| <img src="docs/capturas/20-ajustes-editando.png" width="330"> | **Editando.** Al darle `OK` a un ajuste, el valor se marca al revés y salen flechitas. `◀` y `▶` lo cambian, `OK` confirma. Todo se guarda y se recuerda al apagar. |
-| <img src="docs/capturas/21-memoria.png" width="330"> | **Memoria.** Cuántas canciones hay y cuántas caben todavía (el módulo de audio aguanta 99 por carpeta), cuántas cartas, y cuánta memoria libre le queda al chip. |
-| <img src="docs/capturas/22-acerca-de.png" width="330"> | **Acerca de.** La dedicatoria, con el corazón latiendo. |
+| <img src="docs/capturas/20-ajustes.png" width="330"> | **La lista.** Volumen, ecualizador, repetición, brillo de la pantalla, memoria y "Acerca de". |
+| <img src="docs/capturas/21-ajustes-editando.png" width="330"> | **Editando.** Al darle `OK` a un ajuste, el valor se marca al revés y salen flechitas. `◀` y `▶` lo cambian, `OK` confirma. Todo se guarda y se recuerda al apagar. |
+| <img src="docs/capturas/22-memoria.png" width="330"> | **Memoria.** Cuántas canciones hay y cuántas caben todavía (el módulo de audio aguanta 99 por carpeta), cuántas cartas, y cuánta memoria libre le queda al chip. |
+| <img src="docs/capturas/23-acerca-de.png" width="330"> | **Acerca de.** La dedicatoria, con el corazón latiendo. |
 
 ### Y además
 
@@ -223,7 +229,7 @@ pantallas normales cambian dos o tres franjas.
 ### Cómo queda la memoria
 
 ```
-Programa:  26 584 de 30 720 bytes  (86 %)
+Programa:  27 184 de 30 720 bytes  (88 %)
 RAM:        1 487 de  2 048 bytes  (72 %), quedan 561 libres
 ```
 
@@ -250,8 +256,8 @@ RAM:        1 487 de  2 048 bytes  (72 %), quedan 561 libres
 
 **Para las herramientas**
 - Python 3.12 para el generador de recursos y para preparar la microSD
-- Node.js 22 para el script de capturas, con el `zlib` que ya trae para
-  escribir los PNG
+- Node.js 22 para el script de capturas: escribe los PNG con el `zlib` que
+  ya trae, y el GIF animado con un compresor LZW hecho para esto
 
 **Para el proyecto**
 - Git y GitHub
@@ -267,7 +273,7 @@ herramientas/
   fuente.py                  la fuente de 5x7 y los iconos, en arte ASCII
   generar.py                 convierte lo anterior en código, para los dos lados
   preparar-sd.py             copia canciones a la microSD como el módulo las quiere
-  capturas.mjs               genera las imágenes de este README
+  capturas.mjs               genera las imágenes y el GIF de este README
 simulador/                   la versión que corre en la computadora
   js/gfx.js                  dibujo      (gemelo de firmware/soundpod/gfx.cpp)
   js/ui.js                   pantallas   (gemelo de firmware/soundpod/ui.cpp)
